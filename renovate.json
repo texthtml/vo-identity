@@ -1,3 +1,11 @@
 {
-  "$schema": "https://docs.renovatebot.com/renovate-schema.json"
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "packageRules": [
+    {
+      "description": "mago's Linux binary is uploaded to the GitHub release up to ~40 min after the version appears on Packagist, so the vendor/bin/mago wrapper 404s in CI (happened on #53 with 1.69.0); wait before proposing updates",
+      "matchPackageNames": ["carthage-software/mago"],
+      "minimumReleaseAge": "1 hour"
+    }
+  ]
 }
